@@ -26,18 +26,36 @@ export type Entorno = z.infer<typeof esquema>;
 
 let cache: Entorno | null = null;
 
-export function env(): Entorno {
-  if (cache) return cache;
+function leerEntorno() {
   const limpio = Object.fromEntries(
     Object.entries(process.env).map(([k, v]) => [k, v === "" ? undefined : v]),
   );
-  const r = esquema.safeParse(limpio);
+  return esquema.safeParse(limpio);
+}
+
+export function env(): Entorno {
+  if (cache) return cache;
+  const r = leerEntorno();
   if (!r.success) {
     const detalle = r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
     throw new Error(`Configuración incompleta: ${detalle}`);
   }
   cache = r.data;
   return cache;
+}
+
+/**
+ * Nombres de las variables que faltan o son inválidas (nunca sus valores).
+ * Lista vacía = configuración completa. Lo usa el proxy para mostrar «en configuración».
+ */
+export function variablesFaltantes(): string[] {
+  if (cache) return [];
+  const r = leerEntorno();
+  if (r.success) {
+    cache = r.data;
+    return [];
+  }
+  return [...new Set(r.error.issues.map((i) => String(i.path[0] ?? "?")))].sort();
 }
 
 export function esProduccion(): boolean {

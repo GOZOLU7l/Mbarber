@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      { source: "/configuracion", headers: sinIndexar },
       { source: "/reservar", headers: [...sinIndexar, { key: "Referrer-Policy", value: "no-referrer" }] },
       { source: "/gestionar", headers: [...sinIndexar, { key: "Referrer-Policy", value: "no-referrer" }] },
       { source: "/admin/:path*", headers: sinIndexar },
