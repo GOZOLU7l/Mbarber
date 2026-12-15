@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Colores de marca (ver también lib/config/marca.ts) */
+@theme {
+  --color-noche: #0b1120;
+  --color-noche-2: #151d33;
+  --color-noche-3: #233052;
+  --color-naranja: #ff6a21;
+  --color-naranja-suave: #ffb38a;
+  --color-marfil: #f7f4ee;
+  --color-marfil-2: #ece6da;
+  --color-tinta: #0b1120;
+  --font-titular: var(--fuente-titular), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--fuente-texto), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-marfil text-noche antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-naranja);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility titular {
+  font-family: var(--font-titular);
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+@utility pb-seguro {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility rayas {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgb(255 255 255 / 0.07) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
